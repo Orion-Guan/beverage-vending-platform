@@ -16,7 +16,7 @@
         <dkd.version>3.8.7</dkd.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <java.version>1.8</java.version>
+        <java.version>11</java.version>
         <maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
         <spring-framework.version>5.3.33</spring-framework.version>
         <druid.version>1.2.20</druid.version>
@@ -197,16 +197,18 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.1</version>
+                <version>3.8.1</version>
                 <configuration>
+                    <!--告诉编译器插件使用什么JDK版本来编译源代码-->
                     <source>${java.version}</source>
+                    <!--告诉编译器编译后转化成的字节码版本-->
                     <target>${java.version}</target>
+                    <!--告诉生成后的字节码编码格式-->
                     <encoding>${project.build.sourceEncoding}</encoding>
                 </configuration>
             </plugin>
         </plugins>
     </build>
-
     <repositories>
         <repository>
             <id>public</id>
