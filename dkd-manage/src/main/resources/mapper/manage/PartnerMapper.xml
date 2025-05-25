@@ -34,7 +34,18 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectPartnerVo"/>
         where id = #{id}
     </select>
-        
+
+    <select id="selectPartnerVoList" resultType="partnerVo">
+        select tp.*, count(tn.id) as node_count
+        from dkd_vending_machine.tb_node tn
+        right join dkd_vending_machine.tb_partner tp
+        on tp.id = tn.partner_id
+        <where>
+            <if test="partnerName != null  and partnerName != ''"> and partner_name like concat('%', #{partnerName}, '%')</if>
+        </where>
+        group by tp.id
+    </select>
+
     <insert id="insertPartner" parameterType="Partner" useGeneratedKeys="true" keyProperty="id">
         insert into tb_partner
         <trim prefix="(" suffix=")" suffixOverrides=",">

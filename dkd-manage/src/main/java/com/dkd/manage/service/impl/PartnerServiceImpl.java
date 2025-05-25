@@ -2,6 +2,9 @@ package com.dkd.manage.service.impl;
 
 import java.util.List;
 import com.dkd.common.utils.DateUtils;
+import com.dkd.common.utils.SecurityUtils;
+import com.dkd.common.utils.spring.SpringUtils;
+import com.dkd.manage.domain.vo.PartnerVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.dkd.manage.mapper.PartnerMapper;
@@ -53,6 +56,8 @@ public class PartnerServiceImpl implements IPartnerService
     @Override
     public int insertPartner(Partner partner)
     {
+        //将密码加密存储
+        partner.setPassword(SecurityUtils.encryptPassword(partner.getPassword()));
         partner.setCreateTime(DateUtils.getNowDate());
         return partnerMapper.insertPartner(partner);
     }
@@ -92,5 +97,29 @@ public class PartnerServiceImpl implements IPartnerService
     public int deletePartnerById(Long id)
     {
         return partnerMapper.deletePartnerById(id);
+    }
+
+
+    /**
+     * 获取合作商信息分页查询
+     */
+    @Override
+    public List<PartnerVo> getPartnerVoList(Partner partner) {
+        return partnerMapper.selectPartnerVoList(partner);
+    }
+
+    /**
+     * 重置密码
+     * @param id
+     * @return
+     */
+    @Override
+    public int resetPassword(Integer id) {
+        Partner partner = new Partner();
+        partner.setId(Long.valueOf(id));
+        partner.setPassword(SecurityUtils.encryptPassword("123456"));
+        partner.setUpdateTime(DateUtils.getNowDate());
+        partner.setUpdateBy(SecurityUtils.getUsername());
+        return partnerMapper.updatePartner(partner);
     }
 }

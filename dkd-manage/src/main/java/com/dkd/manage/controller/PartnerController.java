@@ -2,6 +2,8 @@ package com.dkd.manage.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.dkd.manage.domain.vo.PartnerVo;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -42,7 +44,7 @@ public class PartnerController extends BaseController
     public TableDataInfo list(Partner partner)
     {
         startPage();
-        List<Partner> list = partnerService.selectPartnerList(partner);
+        List<PartnerVo> list = partnerService.getPartnerVoList(partner);
         return getDataTable(list);
     }
 
@@ -100,5 +102,15 @@ public class PartnerController extends BaseController
     public AjaxResult remove(@PathVariable Long[] ids)
     {
         return toAjax(partnerService.deletePartnerByIds(ids));
+    }
+
+    /**
+     * 重置经销商密码
+     */
+    @PreAuthorize("@ss.hasAnyPermi('manage:partner:edit')")
+    @Log(title = "合作商管理", businessType = BusinessType.UPDATE)
+    @PutMapping("/resetPwd/{id}")
+    public AjaxResult resetPassword(@PathVariable Integer id){
+        return toAjax(partnerService.resetPassword(id));
     }
 }

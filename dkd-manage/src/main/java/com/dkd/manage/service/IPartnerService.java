@@ -2,6 +2,7 @@ package com.dkd.manage.service;
 
 import java.util.List;
 import com.dkd.manage.domain.Partner;
+import com.dkd.manage.domain.vo.PartnerVo;
 
 /**
  * 合作商管理Service接口
@@ -58,4 +59,16 @@ public interface IPartnerService
      * @return 结果
      */
     public int deletePartnerById(Long id);
+
+    /**
+     * 获取合作商信息分页查询
+     */
+    public List<PartnerVo> getPartnerVoList(Partner partner);
+
+    /**
+     * 重置经销商密码
+     * @param id
+     * @return
+     */
+    int resetPassword(Integer id);
 }
