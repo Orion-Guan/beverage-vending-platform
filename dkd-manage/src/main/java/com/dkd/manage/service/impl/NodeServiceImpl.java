@@ -1,22 +1,16 @@
 package com.dkd.manage.service.impl;
 
-import java.util.Arrays;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.stream.Collectors;
-
 import com.dkd.common.utils.DateUtils;
-import com.dkd.manage.domain.Partner;
-import com.dkd.manage.domain.Region;
+import com.dkd.manage.domain.Node;
 import com.dkd.manage.domain.vo.NodeVo;
+import com.dkd.manage.mapper.NodeMapper;
 import com.dkd.manage.mapper.PartnerMapper;
 import com.dkd.manage.mapper.RegionMapper;
-import org.springframework.beans.BeanUtils;
+import com.dkd.manage.service.INodeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.dkd.manage.mapper.NodeMapper;
-import com.dkd.manage.domain.Node;
-import com.dkd.manage.service.INodeService;
+
+import java.util.List;
 
 /**
  * 点位管理Service业务层处理
@@ -120,18 +114,6 @@ public class NodeServiceImpl implements INodeService
     public List<NodeVo> selectNodeVoList(Node node)
     {
         //查询出所有的分页条件点位集合
-        List<Node> nodeList = nodeMapper.selectNodeList(node);
-
-        //循环遍历集合查询其对应区域名称、合作商名称
-        List<NodeVo> nodeVoList = nodeList.stream().map(nodeItem -> {
-            Region region = regionMapper.selectRegionById(nodeItem.getRegionId());
-            Partner partner = partnerMapper.selectPartnerById(nodeItem.getPartnerId());
-            NodeVo nodeVo = new NodeVo();
-            BeanUtils.copyProperties(nodeItem, nodeVo);
-            nodeVo.setRegionName(region.getRegionName());
-            nodeVo.setPartnerName(partner.getPartnerName());
-            return nodeVo;
-        }).collect(Collectors.toList());
-        return nodeVoList;
+        return nodeMapper.selectNodeVoList(node);
     }
 }

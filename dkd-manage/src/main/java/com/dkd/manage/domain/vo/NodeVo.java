@@ -1,6 +1,8 @@
 package com.dkd.manage.domain.vo;
 
 import com.dkd.manage.domain.Node;
+import com.dkd.manage.domain.Partner;
+import com.dkd.manage.domain.Region;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -14,8 +16,10 @@ import lombok.EqualsAndHashCode;
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class NodeVo extends Node {
-    //定义区域名称和合作商名称
-    private String regionName;
 
-    private String partnerName;
+    private Integer vmCount;
+
+    private Region region;
+
+    private Partner partner;
 }

@@ -37,7 +37,42 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectNodeVo"/>
         where id = #{id}
     </select>
-        
+
+    <resultMap id="nodeVoList" type="nodeVo">
+        <id property="id" column="id"/>
+        <result property="nodeName"    column="node_name"    />
+        <result property="address"    column="address"    />
+        <result property="businessType"    column="business_type"    />
+        <result property="regionId"    column="region_id"    />
+        <result property="partnerId"    column="partner_id"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="remark"    column="remark"    />
+        <!--级联嵌套查询（对一）
+        根据遍历查询结果集中的外键，调用其他mapper方法查询其相关数据并将接口返回的结果集对象赋值给指定的属性对象
+        -->
+        <association property="region" javaType="com.dkd.manage.domain.Region" column="region_id" select="com.dkd.manage.mapper.RegionMapper.selectRegionById"/>
+        <association property="partner" javaType="com.dkd.manage.domain.Partner" column="partner_id" select="com.dkd.manage.mapper.PartnerMapper.selectPartnerById"/>
+    </resultMap>
+
+    <!--查询点位列表相关信息-->
+    <select id="selectNodeVoList" resultMap="nodeVoList">
+        select tn.*, count(tvm.id) vm_count
+        from dkd_vending_machine.tb_node tn
+        left join dkd_vending_machine.tb_vending_machine tvm
+        on tn.id = tvm.node_id
+        <where>
+            <if test="nodeName != null  and nodeName != ''"> and node_name like concat('%', #{nodeName}, '%')</if>
+            <if test="address != null  and address != ''"> and address = #{address}</if>
+            <if test="businessType != null "> and tn.business_type = #{businessType}</if>
+            <if test="regionId != null "> and tn.region_id = #{regionId}</if>
+            <if test="partnerId != null "> and tn.partner_id = #{partnerId}</if>
+        </where>
+        group by tn.id
+    </select>
+
     <insert id="insertNode" parameterType="Node" useGeneratedKeys="true" keyProperty="id">
         insert into tb_node
         <trim prefix="(" suffix=")" suffixOverrides=",">

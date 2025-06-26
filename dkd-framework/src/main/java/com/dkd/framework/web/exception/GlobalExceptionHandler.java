@@ -1,8 +1,13 @@
 package com.dkd.framework.web.exception;
 
-import javax.servlet.http.HttpServletRequest;
+import com.dkd.common.constant.HttpStatus;
+import com.dkd.common.core.domain.AjaxResult;
+import com.dkd.common.exception.DemoModeException;
+import com.dkd.common.exception.ServiceException;
+import com.dkd.common.utils.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.BindException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -11,15 +16,11 @@ import org.springframework.web.bind.MissingPathVariableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import com.dkd.common.constant.HttpStatus;
-import com.dkd.common.core.domain.AjaxResult;
-import com.dkd.common.exception.DemoModeException;
-import com.dkd.common.exception.ServiceException;
-import com.dkd.common.utils.StringUtils;
+
+import javax.servlet.http.HttpServletRequest;
 
 /**
  * 全局异常处理器
- * 
  * @author ruoyi
  */
 @RestControllerAdvice
@@ -134,5 +135,19 @@ public class GlobalExceptionHandler
     public AjaxResult handleDemoModeException(DemoModeException e)
     {
         return AjaxResult.error("演示模式，不允许操作");
+    }
+
+    /**
+     *  数据库完整性约束异常处理
+     * @param ex
+     * @return
+     */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public AjaxResult handleSQLIntegrityConstraintViolationException(DataIntegrityViolationException ex){
+        log.error(ex.getMessage(),ex);
+        if(ex.getMessage().contains("foreign")){
+            return AjaxResult.error("当前数据已在其它地方使用，无法删除!");
+        }
+        return AjaxResult.error("数据删除异常，请联系管理员");
     }
 }
