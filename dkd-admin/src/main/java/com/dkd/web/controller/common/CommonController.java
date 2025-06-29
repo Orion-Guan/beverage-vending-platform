@@ -1,9 +1,14 @@
 package com.dkd.web.controller.common;
 
-import java.util.ArrayList;
-import java.util.List;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import com.dkd.common.config.RuoYiConfig;
+import com.dkd.common.constant.Constants;
+import com.dkd.common.core.domain.AjaxResult;
+import com.dkd.common.utils.StringUtils;
+import com.dkd.common.utils.file.FileUploadUtils;
+import com.dkd.common.utils.file.FileUtils;
+import com.dkd.framework.config.ServerConfig;
+import org.dromara.x.file.storage.core.FileInfo;
+import org.dromara.x.file.storage.core.FileStorageService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,13 +18,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-import com.dkd.common.config.RuoYiConfig;
-import com.dkd.common.constant.Constants;
-import com.dkd.common.core.domain.AjaxResult;
-import com.dkd.common.utils.StringUtils;
-import com.dkd.common.utils.file.FileUploadUtils;
-import com.dkd.common.utils.file.FileUtils;
-import com.dkd.framework.config.ServerConfig;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 通用请求处理
@@ -34,6 +39,10 @@ public class CommonController
 
     @Autowired
     private ServerConfig serverConfig;
+
+    //注入文件存储实列
+    @Autowired
+    private FileStorageService fileStorageService;
 
     private static final String FILE_DELIMETER = ",";
 
@@ -77,16 +86,24 @@ public class CommonController
     {
         try
         {
-            // 上传文件路径
+            /*// 上传文件路径
             String filePath = RuoYiConfig.getUploadPath();
             // 上传并返回新文件名称
             String fileName = FileUploadUtils.upload(filePath, file);
-            String url = serverConfig.getUrl() + fileName;
+            String url = serverConfig.getUrl() + fileName;*/
+
+            //文件上传oss配置
+            String nowDate = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
+
+            FileInfo fileInfo = fileStorageService.of(file)
+                    .setPath("pictures/"+nowDate) //保存到相对路径下，为了方便管理，不需要可以不写
+                    .upload();  //将文件上传到对应地方
+
             AjaxResult ajax = AjaxResult.success();
-            ajax.put("url", url);
-            ajax.put("fileName", fileName);
-            ajax.put("newFileName", FileUtils.getName(fileName));
-            ajax.put("originalFilename", file.getOriginalFilename());
+            ajax.put("url", fileInfo.getUrl());
+            ajax.put("fileName",  fileInfo.getUrl());  //如果返回的文件名不带https传输协议则默认返回前端的访问链接拼接服务地址，否则直接访问返回的服务链接。
+            ajax.put("newFileName", fileInfo.getUrl());
+            ajax.put("originalFilename",fileInfo.getOriginalFilename());
             return ajax;
         }
         catch (Exception e)
