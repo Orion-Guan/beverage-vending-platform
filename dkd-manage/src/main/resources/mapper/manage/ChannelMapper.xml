@@ -65,6 +65,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
+    <insert id="batchesInsertChannel">
+        insert into tb_channel
+        values
+            <foreach collection="channelList" separator="," item="channel" index="indexValue">
+                (DEFAULT,#{channel.channelCode}, #{channel.skuId}, #{channel.vmId}, #{channel.innerCode}, #{channel.maxCapacity}, #{channel.currentCapacity}, null, #{channel.createTime}, #{channel.updateTime})
+            </foreach>
+    </insert>
+
     <update id="updateChannel" parameterType="Channel">
         update tb_channel
         <trim prefix="SET" suffixOverrides=",">

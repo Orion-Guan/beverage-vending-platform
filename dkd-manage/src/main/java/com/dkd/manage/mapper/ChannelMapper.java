@@ -1,7 +1,9 @@
 package com.dkd.manage.mapper;
 
-import java.util.List;
 import com.dkd.manage.domain.Channel;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 /**
  * 售货机货道Mapper接口
@@ -58,4 +60,10 @@ public interface ChannelMapper
      * @return 结果
      */
     public int deleteChannelByIds(Long[] ids);
+
+    /**
+     * 批量插入货道信息
+     * @return
+     */
+    int batchesInsertChannel(@Param("channelList") List<Channel> channelList);
 }

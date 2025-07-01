@@ -1,12 +1,24 @@
 package com.dkd.manage.service.impl;
 
-import java.util.List;
+import cn.hutool.core.bean.BeanUtil;
+import com.dkd.common.constant.DkdContants;
 import com.dkd.common.utils.DateUtils;
+import com.dkd.common.utils.uuid.UUIDUtils;
+import com.dkd.manage.domain.Channel;
+import com.dkd.manage.domain.Node;
+import com.dkd.manage.domain.VendingMachine;
+import com.dkd.manage.domain.VmType;
+import com.dkd.manage.mapper.ChannelMapper;
+import com.dkd.manage.mapper.NodeMapper;
+import com.dkd.manage.mapper.VendingMachineMapper;
+import com.dkd.manage.mapper.VmTypeMapper;
+import com.dkd.manage.service.IVendingMachineService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.dkd.manage.mapper.VendingMachineMapper;
-import com.dkd.manage.domain.VendingMachine;
-import com.dkd.manage.service.IVendingMachineService;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 设备管理Service业务层处理
@@ -20,6 +32,14 @@ public class VendingMachineServiceImpl implements IVendingMachineService
     @Autowired
     private VendingMachineMapper vendingMachineMapper;
 
+    @Autowired
+    private VmTypeMapper vmTypeMapper;
+
+    @Autowired
+    private NodeMapper nodeMapper;
+
+    @Autowired
+    private ChannelMapper channelMapper;
     /**
      * 查询设备管理
      * 
@@ -50,11 +70,39 @@ public class VendingMachineServiceImpl implements IVendingMachineService
      * @param vendingMachine 设备管理
      * @return 结果
      */
+    @Transactional(rollbackFor = {Exception.class})
     @Override
     public int insertVendingMachine(VendingMachine vendingMachine)
     {
+        //新增售货机设备
+        vendingMachine.setInnerCode(UUIDUtils.getUUID());
+        VmType vmType = vmTypeMapper.selectVmTypeById(vendingMachine.getVmTypeId());
+        vendingMachine.setChannelMaxCapacity(vmType.getChannelMaxCapacity());
+        Node node = nodeMapper.selectNodeById(vendingMachine.getNodeId());
+        vendingMachine.setAddr(node.getAddress());
+        BeanUtil.copyProperties(node,vendingMachine,"id"); //忽略数据源的ID字段拷贝
+        vendingMachine.setVmStatus(DkdContants.VM_STATUS_NODEPLOY);
         vendingMachine.setCreateTime(DateUtils.getNowDate());
-        return vendingMachineMapper.insertVendingMachine(vendingMachine);
+        vendingMachine.setUpdateTime(DateUtils.getNowDate());
+        int rows = vendingMachineMapper.insertVendingMachine(vendingMachine); //启用主键返回
+
+        //批量新增设备货道
+        ArrayList<Channel> channelArrayList = new ArrayList<>();
+        for (int i = 1; i <= vmType.getVmRow(); i++) {
+            for (int j = 1; j <= vmType.getVmCol(); j++) {
+                Channel channel = new Channel();
+                channel.setChannelCode(i+"-"+j);
+                channel.setSkuId(DkdContants.ZERO);
+                channel.setVmId(vendingMachine.getId());
+                channel.setInnerCode(vendingMachine.getInnerCode());
+                channel.setMaxCapacity(vmType.getChannelMaxCapacity());
+                channel.setCurrentCapacity(vmType.getChannelMaxCapacity());
+                channel.setCreateTime(DateUtils.getNowDate());
+                channel.setUpdateTime(DateUtils.getNowDate());
+                channelArrayList.add(channel);
+            }
+        }
+        return channelMapper.batchesInsertChannel(channelArrayList);
     }
 
     /**

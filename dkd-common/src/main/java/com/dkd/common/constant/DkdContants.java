@@ -75,4 +75,9 @@ public class DkdContants {
      */
     public static final String ROLE_CODE_OPERATOR = "1003";
 
+    /**
+     * sku_id：品牌ID默认0
+     */
+    public static final Long ZERO = 0L;
+
 }
