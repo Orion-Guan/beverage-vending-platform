@@ -148,6 +148,9 @@ public class GlobalExceptionHandler
         if(ex.getMessage().contains("foreign")){
             return AjaxResult.error("当前数据已在其它地方使用，无法删除!");
         }
+        if(StringUtils.hasText(ex.getMessage()) && ex.getMessage().contains("Duplicate")){
+            return AjaxResult.error("名称已存在,请更换新名称");
+        }
         return AjaxResult.error("数据删除异常，请联系管理员");
     }
 }
