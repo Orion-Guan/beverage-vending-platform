@@ -114,6 +114,12 @@ public class VendingMachineServiceImpl implements IVendingMachineService
     @Override
     public int updateVendingMachine(VendingMachine vendingMachine)
     {
+        //补充点位冗余字段值
+        if(vendingMachine.getNodeId() != null){
+            Node node = nodeMapper.selectNodeById(vendingMachine.getNodeId());
+            BeanUtil.copyProperties(node,vendingMachine,"id");
+            vendingMachine.setAddr(node.getAddress());
+        }
         vendingMachine.setUpdateTime(DateUtils.getNowDate());
         return vendingMachineMapper.updateVendingMachine(vendingMachine);
     }
