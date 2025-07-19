@@ -110,4 +110,16 @@ public class SkuServiceImpl implements ISkuService
     {
         return skuMapper.deleteSkuBySkuId(skuId);
     }
+
+
+    /**
+     * 批量导入商品列表
+     * @param skuList
+     * @return
+     */
+    @Override
+    public int insertSkus(List<Sku> skuList) {
+        Integer rows = skuMapper.insertSkus(skuList);
+        return rows;
+    }
 }

@@ -11,6 +11,7 @@ import com.dkd.manage.service.ISkuService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
@@ -50,7 +51,20 @@ public class SkuController extends BaseController
     {
         List<Sku> list = skuService.selectSkuList(sku);
         ExcelUtil<Sku> util = new ExcelUtil<Sku>(Sku.class);
-        util.exportExcel(response, list, "商品管理数据");
+        util.exportEasyExcel(response, list, "商品管理数据报表");
+    }
+
+
+    /**
+     * 导入商品管理列表
+     */
+    @PreAuthorize("@ss.hasPermi('manage:sku:add')")
+    @Log(title = "商品管理", businessType = BusinessType.IMPORT)
+    @PostMapping("/import")
+    public AjaxResult skuImport(MultipartFile file) throws Exception {
+        ExcelUtil<Sku> skuExcelUtil = new ExcelUtil<>(Sku.class);
+        List<Sku> skuList = skuExcelUtil.importEasyExcel(file.getInputStream());
+        return skuService.insertSkus(skuList)>0?AjaxResult.success():AjaxResult.error("导入失败");
     }
 
     /**

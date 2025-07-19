@@ -1,7 +1,9 @@
 package com.dkd.manage.mapper;
 
-import java.util.List;
 import com.dkd.manage.domain.Sku;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 /**
  * 商品管理Mapper接口
@@ -58,4 +60,11 @@ public interface SkuMapper
      * @return 结果
      */
     public int deleteSkuBySkuIds(Long[] skuIds);
+
+    /**
+     * 批量导入商品列表
+     * @param skuList
+     * @return
+     */
+    Integer insertSkus(@Param("skuList") List<Sku> skuList);
 }

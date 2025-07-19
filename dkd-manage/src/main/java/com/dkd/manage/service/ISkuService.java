@@ -59,4 +59,11 @@ public interface ISkuService
      * @return 结果
      */
     public int deleteSkuBySkuId(Long skuId);
+
+    /**
+     * 批量导入商品列表
+     * @param skuList
+     * @return
+     */
+    int insertSkus(List<Sku> skuList);
 }

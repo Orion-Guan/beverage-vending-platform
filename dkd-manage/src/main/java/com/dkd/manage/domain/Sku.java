@@ -1,5 +1,10 @@
 package com.dkd.manage.domain;
 
+import com.alibaba.excel.annotation.ExcelIgnoreUnannotated;
+import com.alibaba.excel.annotation.ExcelProperty;
+import com.alibaba.excel.annotation.write.style.ColumnWidth;
+import com.alibaba.excel.annotation.write.style.HeadFontStyle;
+import com.alibaba.excel.annotation.write.style.HeadRowHeight;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
 import com.dkd.common.annotation.Excel;
@@ -11,6 +16,10 @@ import com.dkd.common.core.domain.BaseEntity;
  * @author Orion.Guan
  * @date 2025-07-06
  */
+@ExcelIgnoreUnannotated  //写Excel时忽略掉没有@ExcelProperty注解修饰的属性
+@ColumnWidth(16) //指定Excel表头列宽
+@HeadRowHeight(14)  //指定Excel表头行高
+@HeadFontStyle(fontHeightInPoints = 11)
 public class Sku extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -19,27 +28,35 @@ public class Sku extends BaseEntity
     private Long skuId;
 
     /** 商品名称 */
+    @ExcelProperty("商品名称")
     @Excel(name = "商品名称")
     private String skuName;
 
     /** 商品图片 */
+
     @Excel(name = "商品图片")
+    @ExcelProperty("商品图片")
     private String skuImage;
+
 
     /** 品牌 */
     @Excel(name = "品牌")
+    @ExcelProperty("品牌")
     private String brandName;
 
     /** 规格 */
     @Excel(name = "规格")
+    @ExcelProperty("规格")
     private String unit;
 
     /** 商品价格 */
     @Excel(name = "商品价格")
+    @ExcelProperty("商品价格")
     private Long price;
 
     /** 商品类型 */
     @Excel(name = "商品类型")
+    @ExcelProperty("商品类型")
     private Long classId;
 
     /** 是否打折促销 */
