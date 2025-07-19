@@ -1,9 +1,10 @@
 package com.dkd.common.core.domain;
 
-import java.util.HashMap;
-import java.util.Objects;
 import com.dkd.common.constant.HttpStatus;
 import com.dkd.common.utils.StringUtils;
+
+import java.util.HashMap;
+import java.util.Objects;
 
 /**
  * 操作消息提醒
@@ -64,7 +65,7 @@ public class AjaxResult extends HashMap<String, Object>
      * 
      * @return 成功消息
      */
-    public static AjaxResult success()
+    public static AjaxResult  success()
     {
         return AjaxResult.success("操作成功");
     }

@@ -1,7 +1,9 @@
 package com.dkd.manage.mapper;
 
 import com.dkd.manage.domain.Channel;
+import com.dkd.manage.domain.vo.ChannelVo;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -66,4 +68,27 @@ public interface ChannelMapper
      * @return
      */
     int batchesInsertChannel(@Param("channelList") List<Channel> channelList);
+
+
+    /**
+     * 查询货道信息
+     * @return
+     */
+    List<ChannelVo> selectChannelVoList(String innerCode);
+
+    /**
+     * 查询货道
+     * @param innerCode
+     * @param channelCode
+     * @return
+     */
+    @Select("select * from dkd_vending_machine.tb_channel where inner_code = #{innerCode} and channel_code = #{channelCode}")
+    Channel selectChannelByCode(@Param("innerCode") String innerCode, @Param("channelCode") String channelCode);
+
+    /**
+     * 批量修改货道关联的产品
+     * @param channelList1
+     * @return
+     */
+    int updateChannels( @Param("channelList1") List<Channel> channelList1);
 }

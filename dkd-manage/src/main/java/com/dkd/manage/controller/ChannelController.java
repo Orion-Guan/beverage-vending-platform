@@ -7,6 +7,8 @@ import com.dkd.common.core.page.TableDataInfo;
 import com.dkd.common.enums.BusinessType;
 import com.dkd.common.utils.poi.ExcelUtil;
 import com.dkd.manage.domain.Channel;
+import com.dkd.manage.domain.dto.ChannelDto;
+import com.dkd.manage.domain.vo.ChannelVo;
 import com.dkd.manage.service.IChannelService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -94,5 +96,28 @@ public class ChannelController extends BaseController
     public AjaxResult remove(@PathVariable Long[] ids)
     {
         return toAjax(channelService.deleteChannelByIds(ids));
+    }
+
+    /**
+     * 查询售货机货道信息集合
+     */
+    @PreAuthorize("@ss.hasPermi('manage:channel:list')")
+    @GetMapping("/list/{innerCode}")
+    public AjaxResult getInfoList(@PathVariable String innerCode){
+        logger.info("售货机编号入参:{}",innerCode);
+        List<ChannelVo> channelVoList = channelService.selectChannelVoList(innerCode);
+        return AjaxResult.success(channelVoList);
+    }
+
+
+    /**
+     * 货道关联商品配置
+     */
+    @PreAuthorize("@ss.hasPermi('manage:channel:edit')")
+    @Log(title = "售货机货道", businessType = BusinessType.UPDATE)
+    @PutMapping("/config")
+    public AjaxResult setChannelSku(@RequestBody ChannelDto channelDto){
+        logger.info("货道关联商品入参:{}",channelDto);
+        return this.toAjax(channelService.setChannel(channelDto.getChannelList()));
     }
 }

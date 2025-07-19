@@ -1,7 +1,9 @@
 package com.dkd.manage.service;
 
-import java.util.List;
 import com.dkd.manage.domain.Channel;
+import com.dkd.manage.domain.vo.ChannelVo;
+
+import java.util.List;
 
 /**
  * 售货机货道Service接口
@@ -58,4 +60,17 @@ public interface IChannelService
      * @return 结果
      */
     public int deleteChannelById(Long id);
+
+    /**
+     * 查询售货机货道列表
+     * @return 售货机货道集合
+     */
+    List<ChannelVo> selectChannelVoList(String innerCode);
+
+    /**
+     * 批量修改售货机货道关联的产品
+     * @param channelList
+     * @return
+     */
+    int setChannel(List<Channel> channelList);
 }
