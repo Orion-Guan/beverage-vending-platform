@@ -1,7 +1,9 @@
 package com.dkd.manage.mapper;
 
-import java.util.List;
 import com.dkd.manage.domain.VendingMachine;
+import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
 
 /**
  * 设备管理Mapper接口
@@ -58,4 +60,13 @@ public interface VendingMachineMapper
      * @return 结果
      */
     public int deleteVendingMachineByIds(Long[] ids);
+
+
+    /**
+     * 获取售货机详情
+     * @param innerCode
+     * @return
+     */
+    @Select("select * from dkd_vending_machine.tb_vending_machine where inner_code = #{vmcode}")
+    VendingMachine selectVendingMachineByCode(String innerCode);
 }

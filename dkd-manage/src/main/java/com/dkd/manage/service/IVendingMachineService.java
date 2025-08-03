@@ -1,7 +1,8 @@
 package com.dkd.manage.service;
 
-import java.util.List;
 import com.dkd.manage.domain.VendingMachine;
+
+import java.util.List;
 
 /**
  * 设备管理Service接口
@@ -58,4 +59,14 @@ public interface IVendingMachineService
      * @return 结果
      */
     public int deleteVendingMachineById(Long id);
+
+    /**
+     * 查询负责该设备的运营人员
+     * 1、根据设备编码获取查询设备表获取到设备详情，从而获取设备所属区域id
+     * 2、然后根据区域ID查询员工表，获取该区域下所处员工
+     * 3、筛选出运营人员、启用状态的员工列表并返回
+     * @param innerCode
+     * @return
+     */
+    VendingMachine selectVendingMachineByCode(String innerCode);
 }

@@ -29,6 +29,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="userName != null  and userName != ''"> and user_name like concat('%', #{userName}, '%')</if>
             <if test="regionName != null  and regionName != ''"> and region_name like concat('%', #{regionName}, '%')</if>
             <if test="roleName != null  and roleName != ''"> and role_name like concat('%', #{roleName}, '%')</if>
+            <if test="regionId != null and regionId != ''"> and region_id = #{regionId}</if>
+            <if test="roleCode != null and roleCode != ''"> and role_code = #{roleCode}</if>
+            <if test="status != null"> and status = #{status}</if>
         </where>
     </select>
     
