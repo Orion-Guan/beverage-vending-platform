@@ -1,6 +1,7 @@
 package com.dkd.manage.service;
 
 import com.dkd.manage.domain.Task;
+import com.dkd.manage.domain.dto.TaskDto;
 import com.dkd.manage.domain.vo.TaskVo;
 
 import java.util.List;
@@ -32,10 +33,10 @@ public interface ITaskService
     /**
      * 新增工单
      * 
-     * @param task 工单
+     * @param taskDto 工单
      * @return 结果
      */
-    public int insertTask(Task task);
+    public int insertTask(TaskDto taskDto);
 
     /**
      * 修改工单

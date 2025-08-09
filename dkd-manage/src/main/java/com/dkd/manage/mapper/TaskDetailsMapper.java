@@ -1,7 +1,9 @@
 package com.dkd.manage.mapper;
 
-import java.util.List;
 import com.dkd.manage.domain.TaskDetails;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 /**
  * 工单详情Mapper接口
@@ -58,4 +60,11 @@ public interface TaskDetailsMapper
      * @return 结果
      */
     public int deleteTaskDetailsByDetailsIds(Long[] detailsIds);
+
+    /**
+     * 批量新增工单
+     * @param taskDetailsList 工单详情集合
+     * @return 结果
+     */
+    int addTaskDetails(@Param("taskDetailsList") List<TaskDetails> taskDetailsList);
 }

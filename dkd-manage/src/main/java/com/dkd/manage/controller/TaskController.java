@@ -7,6 +7,7 @@ import com.dkd.common.core.page.TableDataInfo;
 import com.dkd.common.enums.BusinessType;
 import com.dkd.common.utils.poi.ExcelUtil;
 import com.dkd.manage.domain.Task;
+import com.dkd.manage.domain.dto.TaskDto;
 import com.dkd.manage.domain.vo.TaskVo;
 import com.dkd.manage.service.ITaskService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -71,9 +72,11 @@ public class TaskController extends BaseController
     @PreAuthorize("@ss.hasPermi('manage:task:add')")
     @Log(title = "工单", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody Task task)
+    public AjaxResult add(@RequestBody TaskDto taskDto)
     {
-        return toAjax(taskService.insertTask(task));
+        //指定指派人
+        taskDto.setAssignorId(Integer.parseInt(getUserId().toString()));
+        return toAjax(taskService.insertTask(taskDto));
     }
 
     /**

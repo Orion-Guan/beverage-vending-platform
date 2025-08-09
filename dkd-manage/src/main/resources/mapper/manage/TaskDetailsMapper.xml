@@ -55,6 +55,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
          </trim>
     </insert>
 
+    <insert id="addTaskDetails">
+        insert into tb_task_details
+        values
+            <foreach collection="taskDetailsList" item="taskDetail" separator=",">
+            (DEFAULT,#{taskDetail.taskId},#{taskDetail.channelCode},#{taskDetail.expectCapacity},#{taskDetail.skuId},#{taskDetail.skuName},#{taskDetail.skuImage})
+            </foreach>
+    </insert>
+
     <update id="updateTaskDetails" parameterType="TaskDetails">
         update tb_task_details
         <trim prefix="SET" suffixOverrides=",">

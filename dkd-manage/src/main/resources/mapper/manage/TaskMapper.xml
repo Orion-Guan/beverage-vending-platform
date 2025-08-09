@@ -90,7 +90,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         order by create_time desc
     </select>
 
-    <insert id="insertTask" parameterType="Task" useGeneratedKeys="true" keyProperty="taskId">
+    <insert id="insertTask" parameterType="Task" useGeneratedKeys="true" keyProperty="taskId" keyColumn="task_id">
         insert into tb_task
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="taskCode != null and taskCode != ''">task_code,</if>
