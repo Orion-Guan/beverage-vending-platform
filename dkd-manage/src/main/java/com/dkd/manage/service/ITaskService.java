@@ -66,4 +66,11 @@ public interface ITaskService
      * 工单分页查询
      **/
     public List<TaskVo> selectTaskVoList(Task task);
+
+    /**
+     * 取消工单
+     * @param task
+     * @return
+     */
+    int cancelTaskById(Task task);
 }

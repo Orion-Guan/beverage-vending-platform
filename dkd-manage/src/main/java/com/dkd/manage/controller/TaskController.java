@@ -100,4 +100,17 @@ public class TaskController extends BaseController
     {
         return toAjax(taskService.deleteTaskByTaskIds(taskIds));
     }
+
+
+    /**
+     *  取消工单
+     * @param task
+     * @return
+     */
+    @PreAuthorize("@ss.hasPermi('manage:task:edit')")
+    @Log(title = "工单", businessType = BusinessType.UPDATE)
+    @PutMapping("cancel")
+    public AjaxResult taskCancel(@RequestBody Task task){
+        return toAjax(taskService.cancelTaskById(task));
+    }
 }

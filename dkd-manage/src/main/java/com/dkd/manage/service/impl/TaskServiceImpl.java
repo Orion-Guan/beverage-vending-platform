@@ -214,4 +214,27 @@ public class TaskServiceImpl implements ITaskService {
     public List<TaskVo> selectTaskVoList(Task task) {
         return taskMapper.selectTaskVoList(task);
     }
+
+    /**
+     * 取消工单
+     * @param task
+     * @return
+     */
+    @Override
+    public int cancelTaskById(Task task) {
+        //已完成或已取消的工单不能再次取消
+        Task task1 = taskMapper.selectTaskByTaskId(task.getTaskId());
+        if(null != task1 && task1.getTaskStatus().equals(DkdContants.TASK_STATUS_CANCEL)){
+            throw new ServiceException("此工单已被取消，操作失败");
+        } else if (null != task1 && task1.getTaskStatus().equals(DkdContants.TASK_STATUS_FINISH)) {
+            throw new ServiceException("此工单已完成，操作失败");
+        }else if (null == task1){
+            throw new ServiceException("此工单不存在，操作失败");
+        }
+
+        //修改工单状态
+        task.setTaskStatus(DkdContants.TASK_STATUS_CANCEL);
+        task.setUpdateTime(DateUtils.getNowDate());
+        return taskMapper.updateTask(task);
+    }
 }

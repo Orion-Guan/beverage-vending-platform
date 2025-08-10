@@ -1,9 +1,11 @@
 package com.dkd.manage.domain;
 
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.dkd.common.annotation.Excel;
 import com.dkd.common.core.domain.BaseEntity;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
 
 /**
  * 工单详情对象 tb_task_details
@@ -11,35 +13,42 @@ import com.dkd.common.core.domain.BaseEntity;
  * @author Orion.Guan
  * @date 2025-07-20
  */
-public class TaskDetails extends BaseEntity
-{
+@ApiModel(value = "工单详情实体TaskDetails")
+public class TaskDetails extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
-    /** $column.columnComment */
+    /** 工单详情ID */
+    @ApiModelProperty(value = "工单详情ID")
     private Long detailsId;
 
     /** 工单Id */
     @Excel(name = "工单Id")
+    @ApiModelProperty(value = "关联工单ID")
     private Long taskId;
 
     /** 货道编号 */
     @Excel(name = "货道编号")
+    @ApiModelProperty(value = "货道编码")
     private String channelCode;
 
     /** 补货期望容量 */
     @Excel(name = "补货期望容量")
+    @ApiModelProperty(value = "期望补货量")
     private Long expectCapacity;
 
     /** 商品Id */
     @Excel(name = "商品Id")
+    @ApiModelProperty(value = "商品唯一标识")
     private Long skuId;
 
     /** 商品名称 */
     @Excel(name = "商品名称")
+    @ApiModelProperty(value = "商品显示名称")
     private String skuName;
 
     /** 商品图片 */
     @Excel(name = "商品图片")
+    @ApiModelProperty(value = "商品图片URL")
     private String skuImage;
 
     public void setDetailsId(Long detailsId) 
