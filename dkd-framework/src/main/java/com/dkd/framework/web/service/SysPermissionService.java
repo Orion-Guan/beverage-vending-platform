@@ -1,15 +1,16 @@
 package com.dkd.framework.web.service;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
-import org.springframework.util.CollectionUtils;
 import com.dkd.common.core.domain.entity.SysRole;
 import com.dkd.common.core.domain.entity.SysUser;
 import com.dkd.system.service.ISysMenuService;
 import com.dkd.system.service.ISysRoleService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * 用户权限处理
@@ -26,13 +27,13 @@ public class SysPermissionService
     private ISysMenuService menuService;
 
     /**
-     * 获取角色数据权限
-     * 
+     * 获取角色权限字符串数据权限
      * @param user 用户信息
      * @return 角色权限信息
      */
     public Set<String> getRolePermission(SysUser user)
     {
+        //存储当前用户所有的权限字符串
         Set<String> roles = new HashSet<String>();
         // 管理员拥有所有权限
         if (user.isAdmin())

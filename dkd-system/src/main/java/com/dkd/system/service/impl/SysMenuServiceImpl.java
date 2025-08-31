@@ -1,15 +1,5 @@
 package com.dkd.system.service.impl;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import com.dkd.common.constant.Constants;
 import com.dkd.common.constant.UserConstants;
 import com.dkd.common.core.domain.TreeSelect;
@@ -24,6 +14,11 @@ import com.dkd.system.mapper.SysMenuMapper;
 import com.dkd.system.mapper.SysRoleMapper;
 import com.dkd.system.mapper.SysRoleMenuMapper;
 import com.dkd.system.service.ISysMenuService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 菜单 业务层处理
@@ -109,8 +104,9 @@ public class SysMenuServiceImpl implements ISysMenuService
     @Override
     public Set<String> selectMenuPermsByRoleId(Long roleId)
     {
+        //存储菜单表中的权限标识
         List<String> perms = menuMapper.selectMenuPermsByRoleId(roleId);
-        Set<String> permsSet = new HashSet<>();
+        Set<String> permsSet = new HashSet<>();  //权限标识拆分存储
         for (String perm : perms)
         {
             if (StringUtils.isNotEmpty(perm))

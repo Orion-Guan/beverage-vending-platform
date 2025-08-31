@@ -1,11 +1,13 @@
 package com.dkd.system.service.impl;
 
-import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
+import com.dkd.common.annotation.DataScope;
 import com.dkd.system.domain.SysLogininfor;
 import com.dkd.system.mapper.SysLogininforMapper;
 import com.dkd.system.service.ISysLogininforService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 /**
  * 系统访问日志情况信息 服务层处理
@@ -37,6 +39,7 @@ public class SysLogininforServiceImpl implements ISysLogininforService
      * @return 登录记录集合
      */
     @Override
+    @DataScope(deptAlias = "d", userAlias = "u")
     public List<SysLogininfor> selectLogininforList(SysLogininfor logininfor)
     {
         return logininforMapper.selectLogininforList(logininfor);

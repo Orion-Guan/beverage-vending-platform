@@ -1,11 +1,5 @@
 package com.dkd.framework.aspectj;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
-import org.springframework.stereotype.Component;
 import com.dkd.common.annotation.DataScope;
 import com.dkd.common.core.domain.BaseEntity;
 import com.dkd.common.core.domain.entity.SysRole;
@@ -15,6 +9,13 @@ import com.dkd.common.core.text.Convert;
 import com.dkd.common.utils.SecurityUtils;
 import com.dkd.common.utils.StringUtils;
 import com.dkd.framework.security.context.PermissionContextHolder;
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.springframework.stereotype.Component;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 数据过滤处理

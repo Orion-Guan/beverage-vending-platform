@@ -1,0 +1,41 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+<h1>您好！${name},加油哦！</h1>
+
+## -----Velocity模版文件注释
+#set($remark = "定义变量")
+
+## 获取变量的值
+方式一: $remark
+方式二(字符串拼接): ${remark}Use
+
+## 获取后端代码上下文中存储的对象键值对数据
+对象实例: $object
+对象属性字段: name=$object.name, age=${object.age}
+
+##判断语句
+#set($score = 93)
+
+#if($score >= 90)
+    很棒啊！
+    #elseif($score >= 70)
+    很不错！
+    #else
+    继续加油努力!
+#end
+
+##循环语句
+#set($array = [2025,"春","夏","秋","冬"])
+
+#foreach($item in $array)
+    $foreach.index$$foreach.count = $item
+#end
+</body>
+</html>

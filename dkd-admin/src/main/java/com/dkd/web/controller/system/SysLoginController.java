@@ -1,12 +1,5 @@
 package com.dkd.web.controller.system;
 
-import java.util.List;
-import java.util.Set;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
 import com.dkd.common.constant.Constants;
 import com.dkd.common.core.domain.AjaxResult;
 import com.dkd.common.core.domain.entity.SysMenu;
@@ -16,6 +9,14 @@ import com.dkd.common.utils.SecurityUtils;
 import com.dkd.framework.web.service.SysLoginService;
 import com.dkd.framework.web.service.SysPermissionService;
 import com.dkd.system.service.ISysMenuService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+import java.util.Set;
 
 /**
  * 登录验证
@@ -60,9 +61,9 @@ public class SysLoginController
     public AjaxResult getInfo()
     {
         SysUser user = SecurityUtils.getLoginUser().getUser();
-        // 角色集合
+        // 角色权限字符传字段值集合
         Set<String> roles = permissionService.getRolePermission(user);
-        // 权限集合
+        // 菜单权限标识值集合
         Set<String> permissions = permissionService.getMenuPermission(user);
         AjaxResult ajax = AjaxResult.success();
         ajax.put("user", user);

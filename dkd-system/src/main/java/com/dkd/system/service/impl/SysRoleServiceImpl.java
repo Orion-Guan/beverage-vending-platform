@@ -1,13 +1,5 @@
 package com.dkd.system.service.impl;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.dkd.common.annotation.DataScope;
 import com.dkd.common.constant.UserConstants;
 import com.dkd.common.core.domain.entity.SysRole;
@@ -24,6 +16,11 @@ import com.dkd.system.mapper.SysRoleMapper;
 import com.dkd.system.mapper.SysRoleMenuMapper;
 import com.dkd.system.mapper.SysUserRoleMapper;
 import com.dkd.system.service.ISysRoleService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.*;
 
 /**
  * 角色 业务层处理
@@ -92,8 +89,9 @@ public class SysRoleServiceImpl implements ISysRoleService
     @Override
     public Set<String> selectRolePermissionByUserId(Long userId)
     {
+        //获取用户所拥有的角色
         List<SysRole> perms = roleMapper.selectRolePermissionByUserId(userId);
-        Set<String> permsSet = new HashSet<>();
+        Set<String> permsSet = new HashSet<>(); //存储角色表权限字符串字段的值
         for (SysRole perm : perms)
         {
             if (StringUtils.isNotNull(perm))

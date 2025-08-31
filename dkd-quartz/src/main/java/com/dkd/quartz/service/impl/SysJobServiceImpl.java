@@ -1,14 +1,5 @@
 package com.dkd.quartz.service.impl;
 
-import java.util.List;
-import javax.annotation.PostConstruct;
-import org.quartz.JobDataMap;
-import org.quartz.JobKey;
-import org.quartz.Scheduler;
-import org.quartz.SchedulerException;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import com.dkd.common.constant.ScheduleConstants;
 import com.dkd.common.exception.job.TaskException;
 import com.dkd.quartz.domain.SysJob;
@@ -16,6 +7,16 @@ import com.dkd.quartz.mapper.SysJobMapper;
 import com.dkd.quartz.service.ISysJobService;
 import com.dkd.quartz.util.CronUtils;
 import com.dkd.quartz.util.ScheduleUtils;
+import org.quartz.JobDataMap;
+import org.quartz.JobKey;
+import org.quartz.Scheduler;
+import org.quartz.SchedulerException;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.annotation.PostConstruct;
+import java.util.List;
 
 /**
  * 定时任务调度信息 服务层
@@ -34,7 +35,7 @@ public class SysJobServiceImpl implements ISysJobService
     /**
      * 项目启动时，初始化定时器 主要是防止手动修改数据库导致未同步到定时任务处理（注：不能手动修改数据库ID和任务组名，否则会导致脏数据）
      */
-    @PostConstruct
+    @PostConstruct  //在该方法所在类放入IOC容器并依赖注入完成后立即执行即项目启动后执行。
     public void init() throws SchedulerException, TaskException
     {
         scheduler.clear();
@@ -84,6 +85,7 @@ public class SysJobServiceImpl implements ISysJobService
         int rows = jobMapper.updateJob(job);
         if (rows > 0)
         {
+            //暂停定时任务
             scheduler.pauseJob(ScheduleUtils.getJobKey(jobId, jobGroup));
         }
         return rows;
@@ -104,6 +106,7 @@ public class SysJobServiceImpl implements ISysJobService
         int rows = jobMapper.updateJob(job);
         if (rows > 0)
         {
+            //恢复定时任务
             scheduler.resumeJob(ScheduleUtils.getJobKey(jobId, jobGroup));
         }
         return rows;

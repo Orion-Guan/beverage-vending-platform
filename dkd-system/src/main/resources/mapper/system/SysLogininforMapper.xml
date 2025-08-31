@@ -17,12 +17,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	</resultMap>
 
 	<insert id="insertLogininfor" parameterType="SysLogininfor">
-		insert into sys_logininfor (user_name, status, ipaddr, login_location, browser, os, msg, login_time)
-		values (#{userName}, #{status}, #{ipaddr}, #{loginLocation}, #{browser}, #{os}, #{msg}, sysdate())
+		/*新增的登录日志记录需为部门ID和用户ID赋值*/
+		insert into sys_logininfor (user_name, status, ipaddr, login_location, browser, os, msg, login_time, dept_id, user_id)
+		values (#{userName}, #{status}, #{ipaddr}, #{loginLocation}, #{browser}, #{os}, #{msg}, sysdate(), #{deptId}, #{userId})
 	</insert>
 	
 	<select id="selectLogininforList" parameterType="SysLogininfor" resultMap="SysLogininforResult">
-		select info_id, user_name, ipaddr, login_location, browser, os, status, msg, login_time from sys_logininfor
+		/*先关联部门和用户表，注意别名必须与@DataScope注解指定的表别名保持一致*/
+		select sl.info_id, sl.user_name, sl.ipaddr, sl.login_location, sl.browser, sl.os, sl.status, sl.msg, sl.login_time, d.dept_id, u.user_id
+		from sys_logininfor sl
+		left join sys_dept d on sl.dept_id = d.dept_id
+		left join sys_user u on sl.user_id = u.user_id
 		<where>
 			<if test="ipaddr != null and ipaddr != ''">
 				AND ipaddr like concat('%', #{ipaddr}, '%')
@@ -39,6 +44,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 			<if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
 				AND login_time &lt;= #{params.endTime}
 			</if>
+			${params.dataScope}   /*拼接基类中存放的动态SQL片段，实现权限控制数据过滤*/
 		</where>
 		order by info_id desc
 	</select>

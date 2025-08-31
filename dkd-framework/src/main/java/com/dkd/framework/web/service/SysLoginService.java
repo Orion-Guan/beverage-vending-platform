@@ -1,12 +1,5 @@
 package com.dkd.framework.web.service;
 
-import javax.annotation.Resource;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.stereotype.Component;
 import com.dkd.common.constant.CacheConstants;
 import com.dkd.common.constant.Constants;
 import com.dkd.common.constant.UserConstants;
@@ -14,11 +7,7 @@ import com.dkd.common.core.domain.entity.SysUser;
 import com.dkd.common.core.domain.model.LoginUser;
 import com.dkd.common.core.redis.RedisCache;
 import com.dkd.common.exception.ServiceException;
-import com.dkd.common.exception.user.BlackListException;
-import com.dkd.common.exception.user.CaptchaException;
-import com.dkd.common.exception.user.CaptchaExpireException;
-import com.dkd.common.exception.user.UserNotExistsException;
-import com.dkd.common.exception.user.UserPasswordNotMatchException;
+import com.dkd.common.exception.user.*;
 import com.dkd.common.utils.DateUtils;
 import com.dkd.common.utils.MessageUtils;
 import com.dkd.common.utils.StringUtils;
@@ -28,6 +17,14 @@ import com.dkd.framework.manager.factory.AsyncFactory;
 import com.dkd.framework.security.context.AuthenticationContextHolder;
 import com.dkd.system.service.ISysConfigService;
 import com.dkd.system.service.ISysUserService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.stereotype.Component;
+
+import javax.annotation.Resource;
 
 /**
  * 登录校验方法
@@ -93,7 +90,9 @@ public class SysLoginService
         {
             AuthenticationContextHolder.clearContext();
         }
+        /*线程池异步执行记录日志的任务*/
         AsyncManager.me().execute(AsyncFactory.recordLogininfor(username, Constants.LOGIN_SUCCESS, MessageUtils.message("user.login.success")));
+        /*主线程执行*/
         LoginUser loginUser = (LoginUser) authentication.getPrincipal();
         recordLoginInfo(loginUser.getUserId());
         // 生成token

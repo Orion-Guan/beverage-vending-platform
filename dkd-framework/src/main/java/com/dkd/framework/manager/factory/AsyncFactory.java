@@ -1,9 +1,7 @@
 package com.dkd.framework.manager.factory;
 
-import java.util.TimerTask;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import com.dkd.common.constant.Constants;
+import com.dkd.common.core.domain.entity.SysUser;
 import com.dkd.common.utils.LogUtils;
 import com.dkd.common.utils.ServletUtils;
 import com.dkd.common.utils.StringUtils;
@@ -14,7 +12,12 @@ import com.dkd.system.domain.SysLogininfor;
 import com.dkd.system.domain.SysOperLog;
 import com.dkd.system.service.ISysLogininforService;
 import com.dkd.system.service.ISysOperLogService;
+import com.dkd.system.service.ISysUserService;
 import eu.bitwalker.useragentutils.UserAgent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.TimerTask;
 
 /**
  * 异步工厂（产生任务用）
@@ -73,6 +76,12 @@ public class AsyncFactory
                 else if (Constants.LOGIN_FAIL.equals(status))
                 {
                     logininfor.setStatus(Constants.FAIL);
+                }
+                //填充部门和用户ID
+                SysUser sysUser = SpringUtils.getBean(ISysUserService.class).selectUserByUserName(username);
+                if(StringUtils.isNotNull(sysUser)){
+                    logininfor.setDeptId(sysUser.getDeptId());
+                    logininfor.setUserId(sysUser.getUserId());
                 }
                 // 插入数据
                 SpringUtils.getBean(ISysLogininforService.class).insertLogininfor(logininfor);

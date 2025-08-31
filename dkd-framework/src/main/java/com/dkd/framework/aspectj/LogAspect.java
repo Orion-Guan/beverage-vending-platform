@@ -1,21 +1,5 @@
 package com.dkd.framework.aspectj;
 
-import java.util.Collection;
-import java.util.Map;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import org.apache.commons.lang3.ArrayUtils;
-import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.annotation.AfterReturning;
-import org.aspectj.lang.annotation.AfterThrowing;
-import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.core.NamedThreadLocal;
-import org.springframework.stereotype.Component;
-import org.springframework.validation.BindingResult;
-import org.springframework.web.multipart.MultipartFile;
 import com.alibaba.fastjson2.JSON;
 import com.dkd.common.annotation.Log;
 import com.dkd.common.core.domain.entity.SysUser;
@@ -30,6 +14,23 @@ import com.dkd.common.utils.ip.IpUtils;
 import com.dkd.framework.manager.AsyncManager;
 import com.dkd.framework.manager.factory.AsyncFactory;
 import com.dkd.system.domain.SysOperLog;
+import org.apache.commons.lang3.ArrayUtils;
+import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.AfterThrowing;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.core.NamedThreadLocal;
+import org.springframework.stereotype.Component;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.Collection;
+import java.util.Map;
 
 /**
  * 操作日志记录处理
@@ -50,6 +51,8 @@ public class LogAspect
 
     /**
      * 处理请求前执行
+     * @annotation(controllerLog) ： 会获取目标方法上的注解实例并赋值给controllerLog，然后将其传递给通知的第二个入参。
+     *
      */
     @Before(value = "@annotation(controllerLog)")
     public void boBefore(JoinPoint joinPoint, Log controllerLog)
@@ -58,7 +61,7 @@ public class LogAspect
     }
 
     /**
-     * 处理完请求后执行
+     * 成功处理完请求后执行
      *
      * @param joinPoint 切点
      */
@@ -69,7 +72,7 @@ public class LogAspect
     }
 
     /**
-     * 拦截异常操作
+     * 拦截目标方法异常操作
      * 
      * @param joinPoint 切点
      * @param e 异常
@@ -80,6 +83,13 @@ public class LogAspect
         handleLog(joinPoint, controllerLog, e, null);
     }
 
+    /**
+     * 记录操作日志
+     * @param joinPoint   切点即目标方法
+     * @param controllerLog  目标方法上@Log的注解
+     * @param e   目标方法执行报错的异常实例
+     * @param jsonResult   目标方法成功执行的返回结果
+     */
     protected void handleLog(final JoinPoint joinPoint, Log controllerLog, final Exception e, Object jsonResult)
     {
         try
