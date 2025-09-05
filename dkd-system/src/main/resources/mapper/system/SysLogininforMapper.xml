@@ -23,28 +23,31 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	</insert>
 	
 	<select id="selectLogininforList" parameterType="SysLogininfor" resultMap="SysLogininforResult">
-		/*先关联部门和用户表，注意别名必须与@DataScope注解指定的表别名保持一致*/
+		<!--
+		1、先关联部门和用户表，注意别名必须与@DataScope注解指定的表别名保持一致
+		2、在XML中注释使用此种方式，否则可能会出现问题
+		 -->
 		select sl.info_id, sl.user_name, sl.ipaddr, sl.login_location, sl.browser, sl.os, sl.status, sl.msg, sl.login_time, d.dept_id, u.user_id
 		from sys_logininfor sl
 		left join sys_dept d on sl.dept_id = d.dept_id
 		left join sys_user u on sl.user_id = u.user_id
 		<where>
 			<if test="ipaddr != null and ipaddr != ''">
-				AND ipaddr like concat('%', #{ipaddr}, '%')
+				AND sl.ipaddr like concat('%', #{ipaddr}, '%')
 			</if>
 			<if test="status != null and status != ''">
-				AND status = #{status}
+				AND sl.status = #{status}
 			</if>
 			<if test="userName != null and userName != ''">
-				AND user_name like concat('%', #{userName}, '%')
+				AND sl.user_name like concat('%', #{userName}, '%')
 			</if>
 			<if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
-				AND login_time &gt;= #{params.beginTime}
+				AND sl.login_time &gt;= #{params.beginTime}
 			</if>
 			<if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
-				AND login_time &lt;= #{params.endTime}
+				AND sl.login_time &lt;= #{params.endTime}
 			</if>
-			${params.dataScope}   /*拼接基类中存放的动态SQL片段，实现权限控制数据过滤*/
+			${params.dataScope}   <!-- 拼接基类中存放的动态SQL片段，实现权限控制数据过滤 -->
 		</where>
 		order by info_id desc
 	</select>
