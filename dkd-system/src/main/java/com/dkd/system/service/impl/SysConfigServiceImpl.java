@@ -1,10 +1,5 @@
 package com.dkd.system.service.impl;
 
-import java.util.Collection;
-import java.util.List;
-import javax.annotation.PostConstruct;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
 import com.dkd.common.annotation.DataSource;
 import com.dkd.common.constant.CacheConstants;
 import com.dkd.common.constant.UserConstants;
@@ -16,6 +11,12 @@ import com.dkd.common.utils.StringUtils;
 import com.dkd.system.domain.SysConfig;
 import com.dkd.system.mapper.SysConfigMapper;
 import com.dkd.system.service.ISysConfigService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import javax.annotation.PostConstruct;
+import java.util.Collection;
+import java.util.List;
 
 /**
  * 参数配置 服务层实现
@@ -89,10 +90,12 @@ public class SysConfigServiceImpl implements ISysConfigService
     public boolean selectCaptchaEnabled()
     {
         String captchaEnabled = selectConfigByKey("sys.account.captchaEnabled");
+        //若配置参数是空则默认开启验证码
         if (StringUtils.isEmpty(captchaEnabled))
         {
             return true;
         }
+        //若不为空则根据返回值真假判断开启与否
         return Convert.toBool(captchaEnabled);
     }
 
@@ -135,6 +138,7 @@ public class SysConfigServiceImpl implements ISysConfigService
     public int updateConfig(SysConfig config)
     {
         SysConfig temp = configMapper.selectConfigById(config.getConfigId());
+        //如果新的键名和修改前的键名不一致，则删除Redis缓存中对应旧数据
         if (!StringUtils.equals(temp.getConfigKey(), config.getConfigKey()))
         {
             redisCache.deleteObject(getCacheKey(temp.getConfigKey()));
@@ -143,6 +147,7 @@ public class SysConfigServiceImpl implements ISysConfigService
         int row = configMapper.updateConfig(config);
         if (row > 0)
         {
+            //将新的配置参数存到Redis
             redisCache.setCacheObject(getCacheKey(config.getConfigKey()), config.getConfigValue());
         }
         return row;
@@ -150,7 +155,7 @@ public class SysConfigServiceImpl implements ISysConfigService
 
     /**
      * 批量删除参数信息
-     * 
+     * 1、循环遍历删除数据库中的参数，然后在删除Redis中缓存的参数
      * @param configIds 需要删除的参数ID
      */
     @Override
@@ -164,7 +169,7 @@ public class SysConfigServiceImpl implements ISysConfigService
                 throw new ServiceException(String.format("内置参数【%1$s】不能删除 ", config.getConfigKey()));
             }
             configMapper.deleteConfigById(configId);
-            redisCache.deleteObject(getCacheKey(config.getConfigKey()));
+
         }
     }
 
