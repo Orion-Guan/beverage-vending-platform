@@ -1,5 +1,18 @@
 package com.dkd.web.controller.system;
 
+import java.util.List;
+import javax.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import com.dkd.common.annotation.Log;
 import com.dkd.common.core.controller.BaseController;
 import com.dkd.common.core.domain.AjaxResult;
@@ -8,13 +21,6 @@ import com.dkd.common.enums.BusinessType;
 import com.dkd.common.utils.poi.ExcelUtil;
 import com.dkd.system.domain.SysConfig;
 import com.dkd.system.service.ISysConfigService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
-
-import javax.servlet.http.HttpServletResponse;
-import java.util.List;
 
 /**
  * 参数配置 信息操作处理
@@ -87,8 +93,6 @@ public class SysConfigController extends BaseController
 
     /**
      * 修改参数配置
-     * 1、检查修改的参数键名是否与别的参数键名重复，如果与其他的参数键名重复或传入的参数ID为空则返回参数键名已存在。
-     * 2、若配置参数的键名与之前不同，则删除Redis缓存中旧数据，然后将其保存到数据库中，在将新的参数键值对存到Redis中。
      */
     @PreAuthorize("@ss.hasPermi('system:config:edit')")
     @Log(title = "参数管理", businessType = BusinessType.UPDATE)
